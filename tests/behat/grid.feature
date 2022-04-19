@@ -2,7 +2,7 @@
 Feature: Check if block generates all necessary checkboxes in grid format and properly disables
   the currently not active sections (or sections not containing any modules)
 
- @javascript
+  @javascript
   Scenario: Check if checkboxes are created properly for grid format
     Given I installed course format "grid"
     And the following "courses" exist:
