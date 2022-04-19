@@ -89,4 +89,5 @@ Feature: Check if block generates all necessary checkboxes in core course format
 
   @javascript
   Scenario: Check if tests are skipped for unavailable course formats
-    Given I installed course format "skiptest"
+    Given I installed course format "topics"
+    And I installed course format "skiptest"

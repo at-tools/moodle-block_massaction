@@ -11,11 +11,9 @@ Feature: Check if block generates all necessary checkboxes in tiles format and p
     And the following "users" exist:
       | username | firstname | lastname | email                |
       | teacher1 | Mr        | Teacher  | teacher1@example.com |
-      | student1 | Guy       | Student  | student1@example.com |
     And the following "course enrolments" exist:
       | user     | course | role           |
       | teacher1 | TC     | editingteacher |
-      | student1 | TC     | student        |
     And the following "activities" exist:
       | activity | course | idnumber | name           | intro                 | section |
       | page     | TC     | 1        | Test Activity1 | Test page description | 0       |
@@ -28,8 +26,8 @@ Feature: Check if block generates all necessary checkboxes in tiles format and p
       | assumedatastoreconsent | 1     | format_tiles |
     When I log in as "teacher1"
     And I am on "Test course" course homepage with editing mode on
-    And I click on "Expand all" "link"
     And I add the "Mass Actions" block
+    And I click on "Expand all" "link"
     And I click on "Test Activity1 Checkbox" "checkbox"
     And I click on "Test Activity4 Checkbox" "checkbox"
     Then the field "Test Activity1 Checkbox" matches value "1"
@@ -47,15 +45,16 @@ Feature: Check if block generates all necessary checkboxes in tiles format and p
   Scenario: Check if mass actions 'indent' and 'outdent' work
     # We need to use a different course format which supports indentation.
     # From moodle 4.0 on this is a feature a course format has to explicitely support.
-    # Tiles format is one of them.
     Given I installed course format "tiles"
     And the following "courses" exist:
-      | fullname          | shortname | numsections | format  |
-      | Test course Tiles | TC2       | 5           | tiles   |
+      | fullname    | shortname | numsections | format |
+      | Test course | TC2       | 5           | tiles  |
+    And the following "users" exist:
+      | username | firstname | lastname | email                |
+      | teacher1 | Mr        | Teacher  | teacher1@example.com |
     And the following "course enrolments" exist:
       | user     | course | role           |
       | teacher1 | TC2    | editingteacher |
-      | student1 | TC2    | student        |
     And the following "activities" exist:
       | activity | course | idnumber | name           | intro                 | section |
       | page     | TC2    | 1        | Test Activity1 | Test page description | 0       |
@@ -67,13 +66,14 @@ Feature: Check if block generates all necessary checkboxes in tiles format and p
     And I am on "Test course" course homepage with editing mode on
     And I add the "Mass Actions" block
     # Everything is setup now, let's do the real test.
+    And I click on "Expand all" "text"
     And I click on "Test Activity2 Checkbox" "checkbox"
     And I click on "Test Activity5 Checkbox" "checkbox"
     And I click on "Indent (move right)" "link" in the "Mass Actions" "block"
-    Then "#section-1 li.page div.mod-indent-1" "css_element" should exist
-    Then "#section-4 li.assign div.mod-indent-1" "css_element" should exist
+    Then "#section-1 li.modtype_page div.indent-1" "css_element" should exist
+    Then "#section-4 li.modtype_assign div.indent-1" "css_element" should exist
     When I click on "Test Activity2 Checkbox" "checkbox"
     And I click on "Test Activity5 Checkbox" "checkbox"
     And I click on "Outdent (move left)" "link" in the "Mass Actions" "block"
-    Then "#section-1 li.page div.mod-indent-1" "css_element" should not exist
-    Then "#section-4 li.assign div.mod-indent-1" "css_element" should not exist
+    Then "#section-1 li.modtype_page div.indent-1" "css_element" should not exist
+    Then "#section-4 li.modtype_assign div.indent-1" "css_element" should not exist
